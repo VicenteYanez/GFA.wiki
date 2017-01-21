@@ -10,7 +10,7 @@ Function that clean the displacement data in a time serie with a error larger th
 ### Output
 * series: the same series from input, without the measurements with high error.
 
-## __select_time(serie, intervalo)
+## select_time(serie, intervalo)
 Function that cut the time series by his time data.
 ### Input
 * serie: [numpy array] with the gnss data. serie[0] is one measuring, serie[:][0:7] is the time, east displacement, north displacement, vertical displacement, east error, north error, vertical error. For more detail, see format_csn().
