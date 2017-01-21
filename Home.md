@@ -19,7 +19,7 @@ GFA is divide in two principal sections. The GNSS Analysis and the Field Analysi
 * ModeloTrayectoria 
 
 **Functions**
-* [loadGPS](https://github.com/VicenteYanez/GFA/wiki/Function-:-loadGPS())
+* [loadGPS](https://github.com/VicenteYanez/GFA/wiki/loadGPS())
 * lineal_model
 * hvsd
 * fun_vector
