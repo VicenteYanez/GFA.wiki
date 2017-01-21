@@ -29,29 +29,23 @@ GFA is divide in two principal sections. The GNSS Analysis and the Field Analysi
 * field
 * geometry
 
-# Pre-defined scripts
+# Individual Scripts
 
-Finally, GFA include various scripts that use the classes and functions . Also, GFA  include various examples with the results of the functions.
+Finally, GFA include various scripts that use this classes and functions. Also, GFA include examples of use, and his results.
 
 **Scripts**
-* ts_seleccionar
-
-Cut and save the time series giving a specific time and location area.
-* ts_buildmodelall
-
-Calculate the trajectory model for all the stations in the db using the same parameters for all.
+* ts_seleccionar: Cut and save the time series giving a specific time and location area.
+* ts_buildmodelall: Calculate the trajectory model for all the stations in the db using the same parameters for all.
 * ts_build (on development)
 * ts_graficar (on development)
 * ts_calcvector (on development)
 
 **Examples**
-* example_vorticity
-
-Calculate the vorticity in the southern Andes from velocity vectors between the years 2007 to 2010.
+* example_vorticity: Calculate the vorticity in the southern Andes from velocity vectors between the years 2007 to 2010.
 
 ***
 
 # Roadmap
-Create a configuration file to change project variables.
-Improve the quality of time series figure.
-Package like a python module.
+* Create a configuration file to change project variables.
+* Improve the quality of time series figure.
+* Package like a python module.
