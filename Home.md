@@ -49,3 +49,4 @@ Finally, GFA include various scripts that use this classes and functions. Also, 
 * Create a configuration file to change project variables.
 * Improve the quality of time series figure.
 * Package GFA like a python module.
+* Improve the interpolation method.
