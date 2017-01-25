@@ -45,7 +45,7 @@ Finally, GFA includes various scripts that use this classes and functions. Also,
 
 ***
 
-# Roadmap
+# To do list...
 * Create a configuration file to change project variables.
 * Improve the quality of time series figure.
 * Package GFA like a python module.
