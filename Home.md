@@ -48,7 +48,7 @@ Finally, GFA includes various scripts that use this classes and functions. Also,
 
 * example_vorticity: Calculate the vorticity in the southern Andes from velocity vectors between the years 2007-2010.
 
-**GUI**
+#GUI
 Also, there is a web GUI on development for work with the ts_ scripts for the GNSS analysis. 
 
 ***
