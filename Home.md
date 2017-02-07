@@ -14,11 +14,13 @@ GFA is divided in two principal sections. The GNSS Analysis and the Field Analys
 
 ### GNSS Analysis
 **Classes**
+
 * TimeSeriesControl
 * ModelControl
 * ModeloTrayectoria 
 
 **Functions**
+
 * [loadGPS](https://github.com/VicenteYanez/GFA/wiki/loadGPS())
 * lineal_model
 * hvsd
@@ -26,6 +28,7 @@ GFA is divided in two principal sections. The GNSS Analysis and the Field Analys
 
 ### Field Analysis
 **Functions**
+
 * field
 * geometry
 
@@ -34,6 +37,7 @@ GFA is divided in two principal sections. The GNSS Analysis and the Field Analys
 Finally, GFA includes various scripts that use this classes and functions. Also, GFA includes examples of use, and its results.
 
 **Scripts**
+
 * ts_seleccionar: Cut and save the time series giving a specific time and location area.
 * ts_buildmodelall: Calculate the trajectory model for all the stations in the db using the same parameters for all of them.
 * ts_build (on development)
@@ -41,7 +45,11 @@ Finally, GFA includes various scripts that use this classes and functions. Also,
 * ts_calcvector (on development)
 
 **Examples**
+
 * example_vorticity: Calculate the vorticity in the southern Andes from velocity vectors between the years 2007-2010.
+
+**GUI**
+Also, there is a web GUI on development for work with the ts_ scripts for the GNSS analysis. 
 
 ***
 
