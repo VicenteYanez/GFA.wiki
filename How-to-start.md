@@ -26,11 +26,11 @@ Also, in data/ directory you can put a file named eq_file.txt. This file have th
 
 latitude_max latitude_min time post_seismic_time
 
-Sadly, for the first version of this program only the latitude rate it is consider. In the future a better way for include the seismic catalog in the calculation of the trajectory model will be implemented. 
+Sadly, the first version of this program only the latitude rate is consider. In the future a better way for include the seismic catalog in the calculation of the trajectory model will be implemented. 
 
 ## Calculate a general solution for the model
 
-Although is not strictly necessary, it is very helpful to generate a first general solution for the trajectory model for all the station. This is get by executing the gnss_analysis/general_solution script. This solution use predefine parameters (and the events in eq_file.txt) for all the stations. The results are saved in example_files/general_solution/ directory.
+Although is not strictly necessary, it is very helpful to generate a first general solution for the trajectory model for all the stations. This is get by executing the gnss_analysis/general_solution script. This solution use predefine parameters (and the events in eq_file.txt) for all the stations. The results are saved in example_files/general_solution/ directory.
 
 ## Select
 
