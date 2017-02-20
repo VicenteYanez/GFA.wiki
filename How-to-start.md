@@ -3,7 +3,7 @@
 ## Installing GFA software
 GFA doesn't need to be installed. All that requires is the numpy, matplotlib, scipy and optionally the cartopy modules.
 
-However, you need to configure the time series data. You have to put your time series data inside the data/ directory. The time series data should have the next structure:
+However, you need to configure the time series data. You have to copy your time series data inside the data/ directory. The time series data should have the next structure:
 
 * data/TimeSeries/txtfile/*.txt     <----- all the txt files with the time series for each station, and the name of the file should be the name of the station.
 * data/TimeSeries/station_list.txt  <----- a txt with the name, longitude and latitude for each station.
@@ -12,7 +12,7 @@ The time series data inside the txtfile/ directory should have this format:
 
 name year day_of_the_year east_displacement north_displacement vertical_displacement east_error north_error vertical_error
 
-Each column has to be separated for at least one space. For other side, the station_list.txt file, should have this format:
+Each column has to be separated for at least one space. On the other hand, the station_list.txt file, should have this format:
 
 name longitude latitude
 
