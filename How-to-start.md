@@ -30,7 +30,7 @@ Sadly, for the first version of this program only the latitude rate it is consid
 
 ## Calculate a general solution for the model
 
-Although is not strictly necessary, it is very helpful to generate a first general solution for the trajectory model for all the station. This is get executing the gnss_analysis/general_solution script.This solution use predefine parameters (and the events in eq_file.txt) for all the station. The results is saved in example_files/general_solution/ directory.
+Although is not strictly necessary, it is very helpful to generate a first general solution for the trajectory model for all the station. This is get by executing the gnss_analysis/general_solution script. This solution use predefine parameters (and the events in eq_file.txt) for all the stations. The results are saved in example_files/general_solution/ directory.
 
 ## Select
 
