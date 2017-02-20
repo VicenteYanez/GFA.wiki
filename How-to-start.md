@@ -1,4 +1,4 @@
-# How yo configure the time series analysis script
+# How to configure the time series analysis script
 
 ## Installing GFA software
 GFA doesn't need to be installed. All that requires is the numpy, matplotlib, scipy and optionally the cartopy modules.
