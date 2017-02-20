@@ -19,7 +19,7 @@ name longitude latitude
 Each column has to be separated for at least one space and the first row is omitted.
 
 
-Although I understand that there is many types of format for a time series, for now I only have one function that loads the data in this format. So if you want to keep your own format, you could modify the loadGPS.formatCSN() function (or create another function for load the data).
+Although I understand there are many types of format for a time series, for now I only have one function that loads the data in this format. So if you want to keep your own format, you could modify the loadGPS.formatCSN() function (or create another function for load the data).
 
 
 Also, in data/ directory you can put a file named eq_file.txt. This file have the seismic event that you want to consider for the calculation of the  trajectory model. The format:
