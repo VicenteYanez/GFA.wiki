@@ -19,14 +19,14 @@ name longitude latitude
 Each column has to be separated for at least one space and the first row is omitted.
 
 
-Although I understand there are many types of format for a time series, for now I only have one function that loads the data in this format. So if you want to keep your own format, you could modify the loadGPS.formatCSN() function (or create another function for load the data).
+Although I understand there are many format types for a time series, for now I only have one function that loads the data. So if you want to keep your own format, you could modify the loadGPS.formatCSN() function (or create another function for load the data).
 
 
 Also, in data/ directory you can put a file named eq_file.txt. This file have the seismic event that you want to consider for the calculation of the  trajectory model. The format:
 
 latitude_max latitude_min time post_seismic_time
 
-Sadly, for the first version of this program only a latitude rate it is consider. In the future a better way for include the seismic catalog in the calculation of the trajectory model will be implemented. 
+Sadly, for the first version of this program only the latitude rate it is consider. In the future a better way for include the seismic catalog in the calculation of the trajectory model will be implemented. 
 
 ## Calculate a general solution for the model
 
