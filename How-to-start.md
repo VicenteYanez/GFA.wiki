@@ -12,11 +12,11 @@ The time series data inside the txtfile/ directory should have this format:
 
 name year day_of_the_year east_displacement north_displacement vertical_displacement east_error north_error vertical_error
 
-Each column have to be separated for at least one space. For other side, the station_list.txt file, should have this format:
+Each column has to be separated for at least one space. For other side, the station_list.txt file, should have this format:
 
 name longitude latitude
 
-Each column have to be separated for at least one space and the first row is omitted.
+Each column has to be separated for at least one space and the first row is omitted.
 
 
 Although I understand that there is many types of format for a time series, for now I only have one function that loads the data in this format. So if you want to keep your own format, you could modify the loadGPS.formatCSN() function (or create another function for load the data).
