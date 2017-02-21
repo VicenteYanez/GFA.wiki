@@ -1,5 +1,3 @@
-# How to start
-
 ## Configuring GFA software
 GFA doesn't need to be installed. All that requires is the numpy, matplotlib, scipy and optionally the cartopy modules.However, you need to configure the time series data. You have to copy your time series data inside the data/ directory. The time series data should have the next structure:
 
@@ -32,26 +30,33 @@ Although is not strictly necessary, it is very helpful to generate a first gener
 
 ## Select
 
-After the time series data have been correctly formatted, the next thing you do is use the ts_select script to extract the time series (and the model data if the general solution was created) giving a specific area and time interval. For example writing in the command line _$ python3 ts_select.py test -75 -65 -48 -35 2007 2012_ creates the directory GFA/example_files/test with the gnss data for the area between the latitudes 48 to 35ºS and longitudes -75 to -65ºW, and the years 2007 to 2012. The first parameter 'test' is only an identifier and you can use whatever other word or number you desire. 
+After the time series data have been correctly formatted, the next thing you do is use the ts_select script to extract the time series (and the model data if the general solution was created) giving a specific area and time interval. For example writing in the command line _$ python3 ts_select.py test -75 -65 -48 -35 2007 2012_ creates the directory GFA/example_files/test with the gnss data for the area between the latitudes 48 to 35ºS and longitudes -75 to -65ºW, and the years 2007 to 2012. The first parameter 'test' is only an identifier and you can use whatever other word or number you desire. For the sake of this tutorial, we are going to continue using the 'test' identifier. 
 
 ![select_result](https://cloud.openmailbox.org/index.php/s/RgpXBpIbqc2K1mw/download)
 
 ## Plot, rebuild and calculate a vector
 
-The next thing you surely want to do, is analyze the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory.
+The next thing you surely want to do, is analyze the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory. If you append _-m_ the model data is also plotted (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
 
 ![Time Series](https://cloud.openmailbox.org/index.php/s/VIDBvBC9GEpsvn1/download)
 
 Although, you can see that the model of the general solution is not perfect. So, you probably want to calculate a new trajectory model with your own parameters. GFA provides two ways for doing this. First, the ts_build.py is a simple script that takes a list of parameters for a station and build a new model for it. For now, the only way to put new parameters is inside the ts_build script, with the "parametros" variable. Then you call the script with _$ python3 ts_build.py test IQQE_ (or other station), and the new model is computed and saved inside the test directory.
 
-The second way is the ui_buildmodel script. This scripts is a command line user interface for compute, visualize and recompute the trajectory model for a single station. You can run the script until you have a model that satisfied you, the data is automatically save in the select folder.
+The second way is the ui_buildmodel script. This script is a command line user interface for compute, visualize and recompute the trajectory model for a single station. You can run the script until you have a model that satisfied you, the data is automatically save in the select folder. You can run it with the command _$ ui_buildmodel.py test IQQE_ (or whatever other station in your test directory). 
 
 ![IQQE station](https://cloud.openmailbox.org/index.php/s/eBZ8oxdsAyEEsWd/download)
 
+Next, we will see the different ways to compute a vector from the trajectory model.
+
 ### Tangent vector
-The fist way to 
+With _$ python3 ts_vector.py test IQQE tangente 2010_ you can calculate a vector from the tangent of the model when t=2010. This will save the vector in the file vectors.txt inside your test directory. For visualize the vector in the time series plot, use _$ python3 ts_plot test IQQE -m -v_. 
+
+![tangent vector of IQQE](https://cloud.openmailbox.org/index.php/s/UlfP0vaMc0y61ME/download)
 
 ### Fit vector
+With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.curve_fit) the model. This will save the vector in the file vectors.txt inside your test directory.
+
+![fit vector of IQQE](https://cloud.openmailbox.org/index.php/s/QugsPpX0ETonl0D/download)
 
 ### Trend Vector
 The last way, is use the trend component of the trajectory model but there isn't a straight forward script to extract him yet.
@@ -59,5 +64,7 @@ The last way, is use the trend component of the trajectory model but there isn't
 # What is next? The Field Analysis
 
 After you finish to compute all the vectors for your stations, you can use the vectors.txt file for calculate the velocity field and the vorticity or stretching tensor. Sadly, GFA doesn't have yet a user interface for doing this. However in the field analyisis directory you will find helper functions and an example script. This example calculate the vorticity field in the southern Andes from a vector file. 
+
+Finally, even though this tutorial embrace all the user-ready scripts, the GFA software have many python functions and classes you can use for your own scripts or user-interface. I invite you to explore them.  
 
 ![Vorticity in the southern Andes](https://cloud.openmailbox.org/index.php/s/CnfnOQus8icZ5PF/download)
