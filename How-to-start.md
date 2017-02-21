@@ -54,7 +54,7 @@ With _$ python3 ts_vector.py test IQQE tangente 2010_ you can calculate a vector
 ![tangent vector of IQQE](https://cloud.openmailbox.org/index.php/s/UlfP0vaMc0y61ME/download)
 
 ### Fit vector
-With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.curve_fit) the model. This will save the vector in the file vectors.txt inside your test directory.
+With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.curve_fit) the model to a straight line. This will save the vector in the file vectors.txt inside your test directory.
 
 ![fit vector of IQQE](https://cloud.openmailbox.org/index.php/s/QugsPpX0ETonl0D/download)
 
