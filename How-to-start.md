@@ -1,6 +1,6 @@
-# How to configure the time series analysis script
+# How to start
 
-## Installing GFA software
+## Configuring GFA software
 GFA doesn't need to be installed. All that requires is the numpy, matplotlib, scipy and optionally the cartopy modules.However, you need to configure the time series data. You have to copy your time series data inside the data/ directory. The time series data should have the next structure:
 
 * data/TimeSeries/txtfile/*.txt     <----- all the txt files with the time series for each station, and the name of the file should be the name of the station.
@@ -32,12 +32,17 @@ Although is not strictly necessary, it is very helpful to generate a first gener
 
 ## Select
 
-After the time series data have been correctly formatted, the next thing you do is 
+After the time series data have been correctly formatted, the next thing you do is use the ts_select script to extract the time series (and the model data if the general solution was created) giving a specific area and time interval. For example writing in the command line _$ python3 ts_select.py test -75 -65 -48 -35 2007 2012_ creates the directory GFA/example_files/test with the gnss data for the area between the latitudes 48 to 35ºS and longitudes -75 to -65ºW, and the years 2007 to 2012.
+
+![select_result](https://cloud.openmailbox.org/index.php/s/RgpXBpIbqc2K1mw/download)
 
 ## Plot, rebuild and calculate a vector
+
+The next thing you surely want to do, is analyze the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory.
+
 ![Time Series](https://cloud.openmailbox.org/index.php/s/VIDBvBC9GEpsvn1/download)
 
-GFA provides two ways for build trajectory models. First, the ts_build.py is a simple script that takes a list of parameters for a station and build a new model for it. 
+Although, you can see that the model of the general solution is not perfect. So, you probably want to calculate a new trajectory model with your own parameters. GFA provides two ways for doing this. First, the ts_build.py is a simple script that takes a list of parameters for a station and build a new model for it. 
 
 The second way is the ui_buildmodel script. This scripts is a command line user interface for compute, visualize and recompute the trajectory model for a single station. You can run the script until you have a model that satisfied you, the data is automatically save in the select folder.
 
@@ -53,7 +58,7 @@ The last way, is use the trend component of the trajectory model but there isn't
 
 # What is next? The Field Analysis
 
-After you finish to compute all the vectors for your stations, you can use the vectors.txt file for calculate the velocity field and the vorticity or stretching tensor. Sadly, GFA doesn't have yet a user interface for doing this. However in the field analyisis directory you are going to find helper functions and an example script. This example calculate the vorticity field in the southern Andes from a vector file. 
+After you finish to compute all the vectors for your stations, you can use the vectors.txt file for calculate the velocity field and the vorticity or stretching tensor. Sadly, GFA doesn't have yet a user interface for doing this. However in the field analyisis directory you will find helper functions and an example script. This example calculate the vorticity field in the southern Andes from a vector file. 
 
 ## Results
 ![Vorticity in the southern Andes](https://cloud.openmailbox.org/index.php/s/YSRwCf2YVKxmPW
