@@ -30,7 +30,7 @@ Although is not strictly necessary, it is very helpful to generate a first gener
 
 ## Select
 
-After the time series data have been correctly formatted, the next thing you do is use the ts_select script to extract the time series (and the model data if the general solution was created) giving a specific area and time interval. For example writing in the command line _$ python3 ts_select.py test -75 -65 -48 -35 2007 2012_ creates the directory GFA/example_files/test with the gnss data for the area between the latitudes 48 to 35ºS and longitudes -75 to -65ºW, and the years 2007 to 2012. The first parameter 'test' is only an identifier and you can use whatever other word or number you desire. For the sake of this tutorial, we are going to continue using the 'test' identifier. 
+After the time series data have been correctly formatted, the next thing to do is use the ts_select script to extract the time series (and the model data if the general solution was created) giving a specific area and time interval. For example writing in the command line _$ python3 ts_select.py test -75 -65 -48 -35 2007 2012_ creates the directory GFA/example_files/test with the gnss data for the area between the latitudes 48 to 35ºS and longitudes -75 to -65ºW, and the years 2007 to 2012. The first parameter 'test' is only an identifier and you can use whatever other word or number you desire. For the sake of this tutorial, we are going to continue using the 'test' identifier. 
 
 ![select_result](https://cloud.openmailbox.org/index.php/s/RgpXBpIbqc2K1mw/download)
 
@@ -59,7 +59,7 @@ With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from a
 ![fit vector of IQQE](https://cloud.openmailbox.org/index.php/s/QugsPpX0ETonl0D/download)
 
 ### Trend Vector
-The last way, is use the trend component of the trajectory model but there isn't a straight forward script to extract him yet.
+The last way use the trend component of the trajectory model but there isn't a straight forward script to extract it yet.
 
 # What is next? The Field Analysis
 
