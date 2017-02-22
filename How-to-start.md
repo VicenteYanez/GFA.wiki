@@ -1,8 +1,8 @@
 ## Configuring GFA software
-GFA doesn't need to be installed. All that requires is the numpy, matplotlib, scipy and optionally the cartopy modules.However, you need to configure the time series data. You have to copy your time series data inside the data/ directory. The time series data should have the next structure:
+GFA doesn't need to be installed. All that requires is numpy, matplotlib, scipy and optionally the cartopy modules. However, you need configure the time series data. For doing this you have to copy your time series files inside the GFA/data directory. The time series files should have the next structure:
 
-* data/TimeSeries/txtfile/*.txt     <----- all the txt files with the time series for each station, and the name of the file should be the name of the station.
-* data/TimeSeries/station_list.txt  <----- a txt with the name, longitude and latitude for each station.
+* GFA/data/TimeSeries/txtfile/*.txt     <----- all the txt files with the time series for each station, and the name of the file should be the name of the station.
+* GFA/data/TimeSeries/station_list.txt  <----- a txt file with the name, longitude and latitude for each station.
 
 The time series data inside the txtfile/ directory should have this format:
 
@@ -15,14 +15,14 @@ Each column has to be separated for at least one space. On the other hand, the s
 Each column has to be separated for at least one space and the first row is omitted.
 
 
-Although I understand there are many format types for a time series, for now I only have one function that loads the data. So if you want to keep your own format, you could modify the loadGPS.formatCSN() function (or create another function for load the data).
+Although I understand there are many format types for a time series, for now I only have one function that loads the data. So if you want to keep your own format, you have to modify the loadGPS.formatCSN() function (or create another function for load the data).
 
 
-Also, in data/ directory you can put a file named eq_file.txt. This file have the seismic event that you want to consider for the calculation of the  trajectory model. The format:
+Also, in GFA/data directory you can put a file named eq_file.txt. This file have the seismic event you want to consider for the calculation of the trajectory model. The format for this file is the following.
 
 ![eq_file format](https://cloud.openmailbox.org/index.php/s/44QAhZlwRQnQNf3/download)
 
-Sadly, the first version of this program only the latitude rate is consider. In the future a better way for include the seismic catalog in the calculation of the trajectory model will be implemented. 
+Sadly, for the first version of GFA only the latitude rate is consider. In the future a better way for include the seismic catalog in the calculation of the trajectory model will be implemented. 
 
 ## Calculate a general solution for the model
 
@@ -36,11 +36,11 @@ After the time series data have been correctly formatted, the next thing to do i
 
 ## Plot, rebuild and calculate a vector
 
-The next thing you surely want to do, is analyze the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory. If you append _-m_ the model data is also plotted (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
+The next thing you surely want to do, is visualize the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory. If you append _-m_ the model data is also plotted (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
 
 ![Time Series](https://cloud.openmailbox.org/index.php/s/VIDBvBC9GEpsvn1/download)
 
-Although, you can see that the model of the general solution is not perfect. So, you probably want to calculate a new trajectory model with your own parameters. GFA provides two ways for doing this. First, the ts_build.py is a simple script that takes a list of parameters for a station and build a new model for it. For now, the only way to put new parameters is inside the ts_build script, with the "parametros" variable. Then you call the script with _$ python3 ts_build.py test IQQE_ (or other station), and the new model is computed and saved inside the test directory.
+Probably, you will see that the model of the general solution is not perfect. So, you probably want to calculate a new trajectory model with your own parameters. GFA provides two ways for doing this. First, the ts_build.py is a simple script that takes a list of parameters for a station and build a new model for it. For now, the only way to put new parameters is inside the ts_build script, with the "parametros" variable. Then you call the script with _$ python3 ts_build.py test IQQE_ (or other station), and the new model is computed and saved inside the test directory.
 
 The second way is the ui_buildmodel script. This script is a command line user interface for compute, visualize and recompute the trajectory model for a single station. You can run the script until you have a model that satisfied you, the data is automatically save in the select folder. You can run it with the command _$ ui_buildmodel.py test IQQE_ (or whatever other station in your test directory). 
 
@@ -54,7 +54,7 @@ With _$ python3 ts_vector.py test IQQE tangente 2010_ you can calculate a vector
 ![tangent vector of IQQE](https://cloud.openmailbox.org/index.php/s/UlfP0vaMc0y61ME/download)
 
 ### Fit vector
-With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.curve_fit) the model to a straight line. This will save the vector in the file vectors.txt inside your test directory.
+With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.optimize.curve_fit) the model to a straight line. This will save the vector in the file vectors.txt inside your test directory.
 
 ![fit vector of IQQE](https://cloud.openmailbox.org/index.php/s/QugsPpX0ETonl0D/download)
 
