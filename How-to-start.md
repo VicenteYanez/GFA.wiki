@@ -36,7 +36,7 @@ After the time series data have been correctly formatted, the next thing to do i
 
 ## Plot, rebuild and calculate a vector
 
-The next thing you surely want to do, is visualize the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory. If you append _-m_ the model data is also plotted (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
+The next thing you surely want to do, is visualize the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory. If you append _-m_ the model data is also plotted with a green line (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
 
 ![Time Series](https://cloud.openmailbox.org/index.php/s/VIDBvBC9GEpsvn1/download)
 
@@ -49,7 +49,7 @@ The second way is the ui_buildmodel script. This script is a command line user i
 Next, we will see the different ways to compute a vector from the trajectory model.
 
 ### Tangent vector
-With _$ python3 ts_vector.py test IQQE tangente 2010_ you can calculate a vector from the tangent of the model when t=2010. This will save the vector in the file vectors.txt inside your test directory. For visualize the vector in the time series plot, use _$ python3 ts_plot test IQQE -m -v_. 
+With _$ python3 ts_vector.py test IQQE tangente 2010_ you can calculate a vector from the tangent of the model when t=2010. This will save the vector in the file vectors.txt inside your test directory. For visualize the vector in the time series plot, use _$ python3 ts_plot test IQQE -m -v_. You can see it in the next figure, drawn like a red line.
 
 ![tangent vector of IQQE](https://cloud.openmailbox.org/index.php/s/UlfP0vaMc0y61ME/download)
 
