@@ -15,7 +15,7 @@ Each column has to be separated for at least one space. On the other hand, the s
 Each column has to be separated for at least one space and the first row is omitted.
 
 
-Although I understand there are many format types for a time series, for now I only have one function that loads the data. So if you want to keep your own format, you have to modify the loadGPS.formatCSN() function (or create another function for load the data).
+Although I understand there are many format types for a time series, for now I only have one function that loads the data. So if you want to keep your own format, you have to modify the [loadGPS.formatCSN() function](https://github.com/VicenteYanez/GFA/wiki/loadGPS()) (or create another function for load the data).
 
 
 Also, in GFA/data directory you can put a file named eq_file.txt. This file have the seismic event you want to consider for the calculation of the trajectory model. The format for this file is the following.
