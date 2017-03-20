@@ -36,27 +36,27 @@ After the time series data have been correctly formatted, the next thing to do i
 
 ## Ploting, rebuilding and calculating a vector
 
-The next thing you surely want to do, is to visualize the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test IQQE_. This commands plot and save the time series (and the model if there is any) for the station IQQE in your test directory. If you add _-m_ the model data is also plotted with a green line (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
+The next thing you surely want to do, is to visualize the time series for your area and time. You can do this with the ts_plot script. With the command _$ python3 ts_plot.py test CLLA_. This commands plot and save the time series (and the model if there is any) for the station CLLA in your test directory. If you add _-m_ the model data is also plotted with a green line (if there is any), and with _-v_ a vector is plotted (if you have already computed it).
 
-![Time Series](https://cloud.openmailbox.org/index.php/s/VIDBvBC9GEpsvn1/download)
+![Time Series](https://cloud.openmailbox.org/index.php/s/d6fXgjrp1H7uhmP/download)
 
-Probably, you will see that the model of the general solution is not perfect. So, you probably want to calculate a new trajectory model with your own parameters. GFA provides two ways for doing this. First, the ts_build.py is a simple script that takes a list of parameters for a station and builds a new model for it. For now, the only way to put new parameters is inside the ts_build script, with the "parametros" variable. Then you call the script with _$ python3 ts_build.py test IQQE_ (or other station), and the new model is computed and saved inside the test directory.
+Probably, you will see that the model of the general solution is not perfect. So, you probably want to calculate a new trajectory model with your own parameters. GFA provides two ways for doing this. First, the ts_build.py is a simple script that takes a list of parameters for a station and builds a new model for it. For now, the only way to put new parameters is inside the ts_build script, with the "parametros" variable. Then you call the script with _$ python3 ts_build.py test CLLA_ (or other station), and the new model is computed and saved inside the test directory.
 
-The second way is the ui_buildmodel script. This script is a command line user interface for computing, visualizing and recomputing the trajectory model for a single station. You can run the script until you have a model you are satisfied with, the data is automatically saved in the select folder. You can run it with the command _$ ui_buildmodel.py test IQQE_ (or whatever other station in your test directory). 
+The second way is the ui_buildmodel script. This script is a command line user interface for computing, visualizing and recomputing the trajectory model for a single station. You can run the script until you have a model you are satisfied with, the data is automatically saved in the select folder. You can run it with the command _$ ui_buildmodel.py test CLLA_ (or whatever other station in your test directory). 
 
-![IQQE station](https://cloud.openmailbox.org/index.php/s/eBZ8oxdsAyEEsWd/download)
+![CLLA station](https://cloud.openmailbox.org/index.php/s/XJZaKlMuvRMzl3T/download)
 
 Next, we will see the different ways to compute a vector from the trajectory model.
 
 ### Tangent vector
-With _$ python3 ts_vector.py test IQQE tangente 2010_ you can calculate a vector from the tangent of the model when t=2010. This will save the vector in the file vectors.txt inside your test directory. For visualizing the vector in the time series plot, use _$ python3 ts_plot test IQQE -m -v_. You can see it in the next figure, drawn like a red line.
+With _$ python3 ts_vector.py test CLLA tangent 2009_ you can calculate a vector from the tangent of the model when t=2010. This will save the vector in the file vectors.txt inside your test directory. For visualizing the vector in the time series plot, use _$ python3 ts_plot test CLLA -m -v_. You can see it in the next figure, drawn like a red line.
 
-![tangent vector of IQQE](https://cloud.openmailbox.org/index.php/s/UlfP0vaMc0y61ME/download)
+![tangent vector of CLLA](https://cloud.openmailbox.org/index.php/s/IjlUoMOshvgZwoz/download)
 
 ### Fit vector
-With _$ python3 ts_vector.py test IQQE ajuste_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.optimize.curve_fit) the model to a straight line. This will save the vector in the file vectors.txt inside your test directory.
+With _$ python3 ts_vector.py test CLLA fit 2010 2011_ you can calculate a vector from adjusting with minimal quadratic routines (scipy.optimize.curve_fit) the model to a straight line for a specific time range (in this case between the year 2010 and 2011). This will save the vector in the file vectors.txt inside your test directory. Also, as you can see in the next figure, you can have more than one vector for a single station.
 
-![fit vector of IQQE](https://cloud.openmailbox.org/index.php/s/QugsPpX0ETonl0D/download)
+![fit vector of CLLA](https://cloud.openmailbox.org/index.php/s/MS0tFVLPYjUCmoq/download)
 
 ### Trend Vector
 The last way uses the trend component of the trajectory model but there isn't a straight forward script to extract it yet.
