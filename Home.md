@@ -1,4 +1,4 @@
-# Introduction
+# Introduction (in construction)
 
 My name is Vicente Yañez and I'm a geologist interested in computer science. GNSS Field Analysis (GFA) is a compilation of python's functions that I wrote for my internship in [Centro Sismológico Nacional](http://www.sismologia.cl/) (CSN) and during my undergraduate thesis (spanish).
 
@@ -17,7 +17,7 @@ GFA is divided in two principal sections. The GNSS Analysis and the Field Analys
 
 * TimeSeriesControl
 * ModelControl
-* ModeloTrayectoria 
+* ModeloTrayectoria
 
 **Functions**
 
@@ -40,9 +40,9 @@ Finally, GFA includes various scripts that use this classes and functions. Also,
 
 * ts_seleccionar: Cut and save the time series giving a specific time and location area.
 * ts_buildmodelall: Calculate the trajectory model for all the stations in the db using the same parameters for all of them.
-* ts_build 
+* ts_build
 * ts_plot
-* ts_vector 
+* ts_vector
 
 **Examples**
 
@@ -52,6 +52,6 @@ Finally, GFA includes various scripts that use this classes and functions. Also,
 
 # To do list...
 * To create a configuration file to change project variables.
-* To package GFA for easy distribution.
 * To improve the interpolation method.
 * To create a user interface
+* To relate the station with geodatabase information like, rock type, morphology, distance to the trench, etc. The objective is display the data when you are calculating the model.
