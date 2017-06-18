@@ -1,6 +1,6 @@
 # Introduction (in construction)
 
-My name is Vicente Yañez and I'm a geologist interested in computer science. GNSS Field Analysis (GFA) is a compilation of python's functions that I wrote for my internship in [Centro Sismológico Nacional](http://www.sismologia.cl/) (CSN) and during my undergraduate thesis (spanish).
+My name is Vicente Yañez and I am a geologist interested in computer science. GNSS Field Analysis (GFA) is a compilation of python functions that I wrote for my internship in [Centro Sismológico Nacional](http://www.sismologia.cl/) (CSN) and during my undergraduate thesis (spanish).
 
 This software has the functions to calculate vectors from a GNSS time series data (from the trajectory model of Bevis & Brown, 2014 or from a simple lineal fitting), to obtain a velocity field that represent the cortical deformation. Then, from the velocity field this program include the tools to calculate the velocity tensor, and from this, the vorticity and stretching tensors (from the equation of Davis & Titus, 2011).
 
@@ -34,15 +34,15 @@ GFA is divided in two principal sections. The GNSS Analysis and the Field Analys
 
 # Individual Scripts
 
-Finally, GFA includes various scripts that use this classes and functions. Also, GFA includes examples of use, and its results.
+Finally, GFA includes various scripts that use this classes and functions. Also, GFA includes examples of use, and its results.You can see the complete list writing gfa --help on bash.
 
 **Scripts**
 
-* ts_seleccionar: Cut and save the time series giving a specific time and location area.
-* ts_buildmodelall: Calculate the trajectory model for all the stations in the db using the same parameters for all of them.
-* ts_build
-* ts_plot
-* ts_vector
+* select: Cut and save the time series giving a specific time and location area.
+* buildmodelall: Calculate the trajectory model for all the stations in the db using the same parameters for all of them.
+* build
+* plot
+* vector
 
 **Examples**
 
@@ -51,7 +51,7 @@ Finally, GFA includes various scripts that use this classes and functions. Also,
 ***
 
 # To do list...
-* To create a configuration file to change project variables.
-* To improve the interpolation method.
-* To create a user interface
+* To improve the documentation and translate the doc string in spanish.
+* To create a user interface for the field analysis
+* To calculate geostadistical information from the GNSS station and their time series
 * To relate the station with geodatabase information like, rock type, morphology, distance to the trench, etc. The objective is display the data when you are calculating the model.
